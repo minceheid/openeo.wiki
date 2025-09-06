@@ -76,4 +76,4 @@ P.S. Thanks to EO for including helpful error messages in their PHP scripts, suc
 
 ```<b>Warning</b>:  fopen(/mnt/update//etc/ray-webapp/test.php): Failed to open stream: No such file or directory in <b>/etc/ray-webapp/update/upload.php</b> on line <b>59</b>```
 
-Using a reverse shell and `nc` I managed to dump most of the root filesystem.  I of course will not share that here as it is copyrighted, but others can follow similar steps to obtain the same results.
+Using a reverse shell and `nc` I managed to dump most of the root filesystem.  I of course will not share that here as it is copyrighted, but others can follow similar steps to obtain the same results on their hardware.  It is permitted reverse engineering of hardware you own.
