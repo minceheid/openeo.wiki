@@ -96,4 +96,4 @@ I believe `update.sh` runs after the update completes.  The `deb` files are inst
 
 I hope that I don't need to put valid files into the `charger-firmware.zip` archive, as I have no interest in updating the EVSE board firmware.
 
-There's at least one possible encryption key/password in the `SCC` binary: `vMbt)0/bENlDwyPM`.  I believe it's used to authenticate some types of updates.
+There's at least two possible encryptions key/password in the `SCC` binary: `vMbt)0/bENlDwyPM` and `EvXd/Tb5jk8AV&qi` (for ebin files).  I believe they are used to authenticate or protect some types of updates.
