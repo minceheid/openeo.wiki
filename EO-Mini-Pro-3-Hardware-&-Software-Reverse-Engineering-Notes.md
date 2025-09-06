@@ -66,7 +66,7 @@ Files in the /dl directory do not persist, but copying after the reverse shell i
 
 This exploit requires you to know the Wi-Fi access password which is printed inside the charger case.  It could be done by a bad actor, but would require disassembly of the unit.
 
-I have found in at least one case that the first method for an exploit did not work, and a backtracking attack worked instead.  This seemed to be because files were placed in /mnt/update instead of ./dl.  So, I've found instead this works well:
+I have found in at least one case that the first method for an exploit did not work, and a backtracking attack worked instead.  This seemed to be because files were placed in /mnt/update instead of ./dl.  So, I've found instead this works well (no JavaScript required at all!):
 
 ```
 curl -X POST -F "fileName=../../etc/ray-webapp/name_of_target_file.php" -F "afile=@name_of_target_file.php" -H 'Cookie: PHPSESSID=<cookie session id>'  https://10.10.10.1/update/upload.php --insecure -i
@@ -77,3 +77,5 @@ P.S. Thanks to EO for including helpful error messages in their PHP scripts, suc
 ```<b>Warning</b>:  fopen(/mnt/update//etc/ray-webapp/test.php): Failed to open stream: No such file or directory in <b>/etc/ray-webapp/update/upload.php</b> on line <b>59</b>```
 
 Using a reverse shell and `nc` I managed to dump most of the root filesystem.  I of course will not share that here as it is copyrighted, but others can follow similar steps to obtain the same results on their hardware.  It is permitted reverse engineering of hardware you own.
+
+Mild caution that since running the update routine, the boot seems to be slower and the device appears to want to check the NAND on boot.  I might have set a flag somewhere which does something to the bootloader.  It still boots OK though.
