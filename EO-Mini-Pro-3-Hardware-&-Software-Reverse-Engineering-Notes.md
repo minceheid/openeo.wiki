@@ -86,7 +86,7 @@ I could not find any publicly available update ZIPs, but they appear to be in th
 ```
 ray-firmware.zip ->
     *.deb
-    update.sh
+    custom_script/custom_script.sh
     charger-firmware.zip ->
         manifest.json
         eel-firmware
@@ -95,3 +95,5 @@ ray-firmware.zip ->
 I believe `update.sh` runs after the update completes.  The `deb` files are installed via apt.  The whole process runs as root via the `scc` daemon, which is a C++ application that handles most of the charger control and management.  This is probably the easiest route to gain root access, upload an update file that installs a trivial empty `deb` file, with an `update.sh` script that gets us a reverse root shell.
 
 I hope that I don't need to put valid files into the `charger-firmware.zip` archive, as I have no interest in updating the EVSE board firmware.
+
+There's at least one possible encryption key/password in the `SCC` binary: `vMbt)0/bENlDwyPM`.  I believe it's used to authenticate some types of updates.
