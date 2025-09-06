@@ -29,7 +29,11 @@ The Ray board will operate from about 4.5V upwards and appears to draw around 1.
 2. RX
 3. GND
 
-Pin 1 is marked with a white dot and has a square pad.    UART is 3V3 CMOS and appears to be 115200 baud.   There is only a little information on boot, no kernel dmesg or termina..
+Pin 1 is marked with a white dot and has a square pad.    UART is 3V3 CMOS and appears to be 115200 baud.   There is only a little information on boot, no kernel dmesg or terminal.  It seems they have locked this down, sensible enough.
+
+Connecting the Ethernet port via a USB to Ethernet adapter shows the device making DHCP Discover requests and nothing more.  This doesn’t look like Linux, since there would be a lot more traffic than this, unless it is very stripped down.  Maybe it is running an RTOS or they are filtering most traffic on the Ethernet port.
+
+However, connecting to the onboard WLAN does reveal interesting things, like a web interface (see below 'Exploit').
 
 # Hardware architecture
 Board runs a Freescale i.MX6ULL at 528MHz, a Cortex-A7 processor.  It has 128MB of RAM, of which around 35MB seems to be reserved, probably for the kernel ramfs image. So the application has at most ~90MB of RAM to play with.  This is even more stripped down than a Pi Zero!
@@ -38,8 +42,22 @@ I think it has around 128MB of flash memory, which is a raw mtd block device.
 
 Architecture is armv7l, and it has integer division support (take that, Zynq).
 
+The board is called "Ray".  This is consistent, and referred to the same on the EO charge/power control board as the same.
+
 # Software architecture
 It's running Linux of a flavour: looks to be a custom build based on 5.4.70.
 
 Most of the web interface is based on PHP, and runs under nginx.
 
+The interface software is called "ray-webapp", originally enough.
+
+# Exploit
+Whilst EO have taken basic steps to stop the web interface from being used to exploit the device, there is one oil-tanker-sized hole in their security.
+
+nginx blocks access to any files outside of the directory but from a PHP error leak we know that the webserver's files are all located in /etc/ray-webapp. So a trivial backtracking attack is not possible.  nginx will send us a forbidden message if we try to access anything other than js, css, html, php -- so we can't look for binary files this way.
+
+However, the interface does have a way to upload ZIP files and this is handled via the Javascript client which "validates" if the file is a ZIP or not.  This means if you patch out this test then you can upload whatever you like.  Unfortunately these files are stored in tmpfs, so not much good for us.  But there is a further routine that runs to copy these files from tmpfs to /etc/ray-webapp/dl.
+
+This is accessible from the web interface. So the exploit now consists of patching the Javascript so it ignores the file extension and then we can upload a reverse shell PHP such as (https://github.com/pentestmonkey/php-reverse-shell).
+
+Files in the /dl directory do not persist, but copying after the reverse shell is onboard is easy enough.
