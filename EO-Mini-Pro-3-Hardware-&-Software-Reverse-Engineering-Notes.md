@@ -32,7 +32,9 @@ The Ray board will operate from about 4.5V upwards and appears to draw around 1.
 Pin 1 is marked with a white dot and has a square pad.    UART is 3V3 CMOS and appears to be 115200 baud.   There is only a little information on boot, no kernel dmesg or termina..
 
 # Hardware architecture
-Board runs a Freescale i.MX6ULL at 528MHz, a Cortex-A7 processor.  It has 128MB of RAM, of which around 30MB seems to be reserved, probably for the kernel image. So the application has at most 91MB of RAM to play with.  This is even more basic than a Pi Zero!
+Board runs a Freescale i.MX6ULL at 528MHz, a Cortex-A7 processor.  It has 128MB of RAM, of which around 35MB seems to be reserved, probably for the kernel ramfs image. So the application has at most ~90MB of RAM to play with.  This is even more stripped down than a Pi Zero!
+
+I think it has around 128MB of flash memory, which is a raw mtd block device.
 
 Architecture is armv7l, and it has integer division support (take that, Zynq).
 
