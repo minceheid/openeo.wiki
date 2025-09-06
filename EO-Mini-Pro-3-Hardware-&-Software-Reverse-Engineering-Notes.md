@@ -54,6 +54,8 @@ The interface software is called "ray-webapp", originally enough.
 # Exploit
 Whilst EO have taken basic steps to stop the web interface from being used to exploit the device, there is one oil-tanker-sized hole in their security.
 
+There is a debug SSH option in the settings but this requires our public key to be on the charger. 
+
 nginx blocks access to any files outside of the directory but from a PHP error leak we know that the webserver's files are all located in /etc/ray-webapp. So a trivial backtracking attack is not possible.  nginx will send us a forbidden message if we try to access anything other than js, css, html, php -- so we can't look for binary files this way.
 
 However, the interface does have a way to upload ZIP files and this is handled via the Javascript client which "validates" if the file is a ZIP or not.  This means if you patch out this test then you can upload whatever you like.  Unfortunately these files are stored in tmpfs, so not much good for us.  But there is a further routine that runs to copy these files from tmpfs to /etc/ray-webapp/dl.
