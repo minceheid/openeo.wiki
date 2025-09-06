@@ -31,7 +31,7 @@ The Ray board will operate from about 4.5V upwards and appears to draw around 1.
 
 Pin 1 is marked with a white dot and has a square pad.    UART is 3V3 CMOS and appears to be 115200 baud.   There is only a little information on boot, no kernel dmesg or terminal.  It seems they have locked this down, sensible enough.
 
-Connecting the Ethernet port via a USB to Ethernet adapter shows the device making DHCP Discover requests and nothing more.  This doesn’t look like Linux, since there would be a lot more traffic than this, unless it is very stripped down.  Maybe it is running an RTOS or they are filtering most traffic on the Ethernet port.
+Connecting the Ethernet port via a USB to Ethernet adapter shows the device making DHCP Discover requests and nothing more.  I'm guessing that they are filtering most traffic on the Ethernet port.
 
 However, connecting to the onboard WLAN does reveal interesting things, like a web interface (see below 'Exploit').
 
