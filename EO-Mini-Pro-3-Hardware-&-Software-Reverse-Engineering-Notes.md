@@ -79,3 +79,19 @@ P.S. Thanks to EO for including helpful error messages in their PHP scripts, suc
 Using a reverse shell and `nc` I managed to dump most of the root filesystem.  I of course will not share that here as it is copyrighted, but others can follow similar steps to obtain the same results on their hardware.  It is permitted reverse engineering of hardware you own.
 
 Mild caution that since running the update routine, the boot seems to be slower and the device appears to want to check the NAND on boot.  I might have set a flag somewhere which does something to the bootloader.  It still boots OK though.
+
+# Format of Update ZIP
+I could not find any publicly available update ZIPs, but they appear to be in this format from a look at the source code.
+
+```
+ray-firmware.zip ->
+    *.deb
+    update.sh
+    charger-firmware.zip ->
+        manifest.json
+        eel-firmware
+```
+
+I believe `update.sh` runs after the update completes.  The `deb` files are installed via apt.  The whole process runs as root.  This is probably the easiest route to gain root access, upload an update file that installs a trivial empty `deb` file, with an `update.sh` script that gets us a reverse root shell.
+
+I hope that I don't need to put valid files into the `charger-firmware.zip` archive, as I have no interest in updating the EVSE board firmware.
