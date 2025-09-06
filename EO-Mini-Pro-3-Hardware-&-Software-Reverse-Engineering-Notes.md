@@ -54,7 +54,7 @@ The interface software is called "ray-webapp", originally enough.
 # Exploit
 Whilst EO have taken basic steps to stop the web interface from being used to exploit the device, there is one oil-tanker-sized hole in their security.
 
-There is a debug SSH option in the settings but this requires our public key to be on the charger. 
+There _is_ a debug SSH option in the settings but this requires our public key to be on the charger.  So it's not quite that obvious.  But it's still pretty poor.  
 
 nginx blocks access to any files outside of the directory but from a PHP error leak we know that the webserver's files are all located in /etc/ray-webapp. So a trivial backtracking attack is not possible.  nginx will send us a forbidden message if we try to access anything other than js, css, html, php -- so we can't look for binary files this way.
 
@@ -63,3 +63,5 @@ However, the interface does have a way to upload ZIP files and this is handled v
 This is accessible from the web interface. So the exploit now consists of patching the Javascript so it ignores the file extension and then we can upload a reverse shell PHP such as (https://github.com/pentestmonkey/php-reverse-shell).
 
 Files in the /dl directory do not persist, but copying after the reverse shell is onboard is easy enough.
+
+This exploit requires you to know the Wi-Fi access password which is printed inside the charger case.  It could be done by a bad actor, but would require disassembly of the unit.
