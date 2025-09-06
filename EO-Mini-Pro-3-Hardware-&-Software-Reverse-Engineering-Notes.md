@@ -92,6 +92,6 @@ ray-firmware.zip ->
         eel-firmware
 ```
 
-I believe `update.sh` runs after the update completes.  The `deb` files are installed via apt.  The whole process runs as root.  This is probably the easiest route to gain root access, upload an update file that installs a trivial empty `deb` file, with an `update.sh` script that gets us a reverse root shell.
+I believe `update.sh` runs after the update completes.  The `deb` files are installed via apt.  The whole process runs as root via the `scc` daemon, which is a C++ application that handles most of the charger control and management.  This is probably the easiest route to gain root access, upload an update file that installs a trivial empty `deb` file, with an `update.sh` script that gets us a reverse root shell.
 
 I hope that I don't need to put valid files into the `charger-firmware.zip` archive, as I have no interest in updating the EVSE board firmware.
