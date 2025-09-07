@@ -97,3 +97,5 @@ I believe `update.sh` runs after the update completes.  The `deb` files are inst
 I hope that I don't need to put valid files into the `charger-firmware.zip` archive, as I have no interest in updating the EVSE board firmware.
 
 There's at least two possible encryptions key/password in the `SCC` binary: `vMbt)0/bENlDwyPM` and `EvXd/Tb5jk8AV&qi` (for ebin files).  I believe they are used to authenticate or protect some types of updates.
+
+It's possible to get root on the device by exploiting a command parsing error and by using shell injection.  The scc software will filter out the following characters: `;:?"<>|`, which excludes most types of shell exploit, but noticeably they omit ampersand (`&`) allowing for a crafted filename like this: `update.zip&./mnt/update/exploit&`.  The `exploit` script needs to be chmod 0777 first, but this is trivial to do from our www-user.  The file is run as root, as scc runs as root.  From there, getting a root shell is an easy exercise.
